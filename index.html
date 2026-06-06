@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Continuous Probability Modeling</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>📊 Continuous Probability Modeling Tool</h1>
+    <p>
+        Simulation, Distribution Analysis & Data Modeling
+    </p>
+</header>
+
+<div class="container">
+
+<!-- C8 SECTION -->
+
+<section class="card">
+
+<h2>C8 Simulation Mode</h2>
+
+<label>Distribution</label>
+
+<select id="distribution">
+<option value="uniform">Uniform</option>
+<option value="triangular">Triangular</option>
+<option value="linear">Linear</option>
+<option value="piecewise">Piecewise</option>
+<option value="normal">Normal</option>
+</select>
+
+<div id="parameterPanel"></div>
+
+<hr>
+
+<h3>Probability Region</h3>
+
+<select id="probType">
+<option value="below">P(X ≤ a)</option>
+<option value="above">P(X ≥ a)</option>
+<option value="between">P(a ≤ X ≤ b)</option>
+</select>
+
+<input type="number" id="boundA" placeholder="a">
+
+<input type="number" id="boundB" placeholder="b">
+
+<button onclick="updateDistribution()">
+Calculate
+</button>
+
+<h3 id="probabilityOutput"></h3>
+
+<canvas id="pdfChart"></canvas>
+
+</section>
+
+<!-- C9 SECTION -->
+
+<section class="card">
+
+<h2>C9 Data Modeling Mode</h2>
+
+<label>Upload Dataset</label>
+
+<input
+type="file"
+id="fileInput"
+accept=".xlsx,.xls,.csv"
+/>
+
+<button onclick="loadFile()">
+Load Dataset
+</button>
+
+<div id="fileStatus">
+No file loaded
+</div>
+
+<hr>
+
+<textarea
+id="dataInput"
+placeholder="Or enter numbers separated by commas">
+</textarea>
+
+<button onclick="loadData()">
+Load Manual Data
+</button>
+
+<label>Fit Distribution</label>
+
+<select id="fitDistribution">
+<option value="uniform">Uniform</option>
+<option value="triangular">Triangular</option>
+<option value="linear">Linear</option>
+<option value="piecewise">Piecewise Uniform</option>
+<option value="normal">Normal</option>
+</select>
+
+<button onclick="fitDistribution()">
+Fit Model
+</button>
+
+<div id="fitResults"></div>
+
+<canvas id="histogramChart"></canvas>
+
+</section>
+
+</div>
+
+<script src="script.js"></script>
+<footer>
+    <p>
+        Grade 10 Economics • Continuous Probability Modeling
+    </p>
+    <p>
+        Isabella Herrera & Daniel Suárez
+    </p>
+
+    <p style="margin-top:10px;">
+        AI conversation for project reference:
+        <a
+            href="https://chatgpt.com/share/6a22175e-e840-83e9-a577-6d077959d60c"
+            target="_blank"
+        >
+            🔗 View Project Development AI Conversation
+        </a>
+    </p>
+</footer>
+</body>
+</html>
